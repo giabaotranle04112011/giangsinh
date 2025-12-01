@@ -1,329 +1,381 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎅 Vòng Quay May Mắn Giáng Sinh 2025 - Quà Khủng Mỗi Ngày!</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-<style>
-  body{
-    margin:0; padding:20px 0; min-height:100vh; overflow-x:hidden;
-    background: radial-gradient(circle at top, #0f2027, #0b1419);
-    font-family: 'Segoe UI', sans-serif;
-    color:#fff;
-    text-align:center;
-    position:relative;
-  }
-  .snow { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; }
-  .container { position:relative; z-index:2; max-width:420px; margin:auto; padding:10px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHẬN QUÀ FREE - HOÀN THÀNH NHIỆM VỤ NGAY!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        header {
+            background: #ff4757;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .gift {
+            text-align: center;
+            padding: 20px;
+        }
+        .gift img {
+            width: 200px;
+        }
+        .tasks {
+            padding: 20px;
+        }
+        .task {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .task.done {
+            background: #d5f5e3;
+            text-decoration: line-through;
+            color: #2ecc71;
+        }
+        .task i {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        .form-section {
+            padding: 20px;
+            display: none;
+            background: #fff;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background: #ff4757;
+            color: white;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff3742;
+        }
+        .progress {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #2ecc71;
+            transition: width 0.5s;
+        }
+        .congrats {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
 
-  .box {
-    background:rgba(255,255,255,0.12); color:#fff; border-radius:20px;
-    padding:25px; margin:20px auto; box-shadow:0 15px 40px rgba(0,0,0,0.6);
-    backdrop-filter: blur(15px); border:1px solid rgba(255,255,255,0.2);
-  }
-  h1 { font-size:28px; margin:0 0 10px; color:#ff3838; text-shadow:0 0 10px #ff3838; }
-  h2 { color:#ffd700; margin:15px 0; text-shadow:0 0 8px #ffd700; }
+        /* Wheel styles */
+        .wheel-box { text-align:center; margin:18px 20px; display:none; }
+        #wheelCanvas { width:320px; height:320px; border-radius:50%; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transform: rotate(0deg); transition: transform 5s cubic-bezier(.17,.67,.3,1); }
+        .spin-btn { display:inline-block; margin-top:12px; padding:12px 22px; border-radius:10px; background:#2ecc71; color:#fff; font-weight:700; cursor:pointer; border:none; }
+        .spin-btn[disabled]{ opacity:.5; cursor:not-allowed; }
+        .result { font-weight:700; margin-top:14px; min-height:28px; }
 
-  .gift { font-size:70px; animation: pulse 1.8s infinite; }
-  @keyframes pulse { 0%,100% {transform:scale(1)} 50% {transform:scale(1.15)} }
-
-  button {
-    background:linear-gradient(45deg,#c41e3a,#e91e63); color:white; border:none; padding:15px 30px;
-    border-radius:50px; font-size:18px; font-weight:bold; cursor:pointer; margin:10px 5px;
-    box-shadow:0 6px 20px rgba(196,30,58,0.5); transition:all 0.3s;
-    position:relative; overflow:hidden;
-  }
-  button::before {
-    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
-    transition:0.7s;
-  }
-  button:hover::before { left:100%; }
-  button:hover { transform:translateY(-4px); box-shadow:0 12px 25px rgba(196,30,58,0.7); }
-  button:disabled { background:#555; cursor:not-allowed; transform:none; }
-
-  input {
-    width:100%; padding:15px; margin:12px 0; border-radius:12px;
-    border:none; background:rgba(255,255,255,0.15); color:#fff; font-size:16px;
-    box-sizing:border-box; backdrop-filter:blur(5px);
-  }
-  input::placeholder { color:#ddd; }
-
-  #wheelContainer { 
-    position:relative; margin:30px auto; width:320px; height:320px;
-    filter: drop-shadow(0 0 30px rgba(255,215,0,0.8));
-  }
-  #wheel { width:320px; height:320px; border-radius:50%; border:15px solid #111; }
-  .pointer {
-    position:absolute; top:-20px; left:50%; transform:translateX(-50%);
-    width:0; height:0; border-left:30px solid transparent;
-    border-right:30px solid transparent; border-bottom:60px solid #ffd700;
-    z-index:10; filter:drop-shadow(0 10px 15px #000);
-    animation: glow 2s infinite alternate;
-  }
-  @keyframes glow { from { filter:drop-shadow(0 10px 15px #000) brightness(1); } to { filter:drop-shadow(0 10px 20px #ff0) brightness(1.5); } }
-
-  .lights {
-    position:absolute; top:0; left:0; width:100%; height:100%;
-    background: repeating-conic-gradient(from 0deg at 50% 50%, #ff0, #f00 10deg, #0f0 20deg, #00f 30deg, #ff0 40deg);
-    border-radius:50%; opacity:0.4; animation: rotate 12s linear infinite;
-  }
-  @keyframes rotate { from {transform:rotate(0deg)} to {transform:rotate(360deg)} }
-
-  .blink { animation:blink 0.8s infinite; }
-  @keyframes blink { 0%,100% {opacity:1} 50% {opacity:0.5} }
-
-  .loading {
-    display:inline-block; width:20px; height:20px; border:3px solid #fff; border-radius:50%;
-    border-top-color:transparent; animation:spin 1s linear infinite; margin-right:10px;
-  }
-  @keyframes spin { to { transform:rotate(360deg); } }
-</style>
+        /* Claim area styles */
+        #claimArea { margin-top:12px; display:none; }
+        #claimInfo { margin-top:8px; font-size:14px; color:#222; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <div class="container">
+        <header>
+            <h1>NHẬN QUÀ FREE CỰC KHỦNG</h1>
+        </header>
 
-<div class="snow" id="snow"></div>
+        <div class="gift">
+            <img src="https://i.imgur.com/7QZmmdP.png" alt="Quà tặng">
+            <h2>Chỉ cần hoàn thành 5 nhiệm vụ là nhận quà ngay!</h2>
+        </div>
 
-<div class="container">
+        <div class="tasks">
+            <div class="progress">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+            <p><strong>Hoàn thành: <span id="doneCount">0</span>/5 nhiệm vụ</strong></p>
 
-  <!-- Bước 1 - Nhiệm vụ -->
-  <div class="box" id="step1">
-    <h1>🎄 GIÁNG SINH VUI VẺ 2025 🎄</h1>
-    <div class="gift">🎁</div>
-    <h2>NHẬN QUÀ KHỦNG CHỈ TRONG 30 GIÂY!</h2>
-    <p style="font-size:15px;line-height:1.6;">
-      ✅ Chia sẻ link này cho <b>5 bạn bè</b><br>
-      ✅ Đăng vào <b>5 nhóm Facebook bất kỳ</b><br><br>
-      <i style="color:#0f0;">Hoàn thành ngay để mở khóa vòng quay!</i>
-    </p>
-    <button onclick="next(2)" style="background:#4CAF50;">Tôi đã hoàn thành ✔</button>
-  </div>
+            <div class="task" data-task="https://www.facebook.com/gia.bao.tranle.2025?locale=vi_VN" onclick="if(this.dataset.task) window.open(this.dataset.task, '_blank')">
+                <i class="fab fa-facebook"></i>
+                <div>Like Fanpage Facebook XYZ</div>
+            </div>
+            <div class="task" data-task="https://www.tiktok.com/@giabaotranle?is_from_webapp=1&sender_device=pc" onclick="if(this.dataset.task) window.open(this.dataset.task, '_blank')">
+                <i class="fab fa-tiktok"></i>
+                <div>Follow TikTok @giabaotranle</div>
+            </div>
+            <div class="task" data-task="https://www.youtube.com/@GiabaoTranle-tv6nn" onclick="if(this.dataset.task) window.open(this.dataset.task, '_blank')">
+                <i class="fab fa-youtube"></i>
+                <div>Đăng ký kênh YouTube GiabaoTranle</div>
+            </div>
+            <!-- Thay POST_URL bằng link bài viết thực tế để share/comment -->
+            <div class="task" data-task="https://www.facebook.com/sharer/sharer.php?u=POST_URL" onclick="if(this.dataset.task) window.open(this.dataset.task, '_blank')">
+                <i class="fas fa-share-alt"></i>
+                <div>Share bài viết này cho 5 nhóm Facebook</div>
+            </div>
+            <div class="task" data-task="POST_URL" onclick="if(this.dataset.task) window.open(this.dataset.task, '_blank')">
+                <i class="fas fa-comment"></i>
+                <div>Comment "Tôi muốn nhận quà" dưới bài viết</div>
+            </div>
+        </div>
 
-  <!-- Bước 2 - Câu hỏi -->
-  <div class="box hidden" id="step2">
-    <h2>🎅 Câu hỏi siêu dễ</h2>
-    <p style="font-size:18px;">Ông già Noel đi bằng phương tiện gì?</p>
-    <button onclick="answer('a')">A. Xe máy</button>
-    <button onclick="answer('b')" style="background:#4CAF50;animation:pulse 1s infinite;">B. Tuần lộc</button>
-    <button onclick="answer('c')">C. Máy bay</button>
-  </div>
+        <!-- Vòng quay may mắn (hiện khi hoàn thành 5 nhiệm vụ) -->
+        <div class="wheel-box" id="wheelBox" aria-hidden="true">
+            <canvas id="wheelCanvas" width="320" height="320"></canvas>
+            <div>
+                <button id="spinButton" class="spin-btn" onclick="spinWheel()">🎯 Quay ngay</button>
+            </div>
+            <div class="result" id="spinResult"></div>
 
-  <!-- Bước 3 - Vòng quay -->
-  <div class="box hidden" id="step3">
-    <h2>🎰 VÒNG QUAY MAY MẮN</h2>
-    <div id="wheelContainer">
-      <div class="lights"></div>
-      <canvas id="wheel" width="320" height="320"></canvas>
-      <div class="pointer"></div>
+            <!-- Claim area: hiện khi trúng phần thưởng > 0 -->
+            <div id="claimArea" style="margin-top:12px; display:none;">
+                <button id="claimBtn" class="spin-btn" style="background:#ffb400;color:#111;border-radius:8px;">🎁 Nhận quà</button>
+                <div id="claimInfo" style="margin-top:8px;font-size:14px;color:#222;"></div>
+            </div>
+        </div>
+
+        <div class="form-section" id="formSection">
+            <h2>Nhập thông tin để nhận quà</h2>
+            <input type="text" id="name" placeholder="Họ và tên" required>
+            <input type="text" id="phone" placeholder="Số điện thoại (Zalo)" required>
+            <input type="text" id="address" placeholder="Địa chỉ nhận quà (nếu trúng thưởng lớn)">
+            <select id="gift">
+                <option value="">Chọn quà bạn muốn nhận</option>
+                <option>1k</option>
+                <option>1k</option>
+                <option>1k</option>
+                <option>1k</option>
+            </select>
+            <button onclick="submitForm()">GỬI THÔNG TIN - NHẬN QUÀ NGAY</button>
+        </div>
+
+        <div class="congrats" id="congrats">
+            <h2>CHÚC MỪNG BẠN!</h2>
+            <p>Thông tin đã được gửi thành công. Bộ phận CSKH sẽ liên hệ trong 24h để trao quà nhé!</p>
+            <p>Cảm ơn bạn đã tham gia </p>
+        </div>
     </div>
-    <p id="result" style="font-size:24px; font-weight:bold; min-height:50px; margin:20px 0;"></p>
-    <button id="spinBtn" onclick="spin()" style="font-size:22px;padding:18px 40px;">
-      <i class="fas fa-gift"></i> QUAY NGAY NHẬN QUÀ
-    </button>
-  </div>
 
-  <!-- Bước 4 - Nhập thông tin -->
-  <div class="box hidden" id="step4">
-    <h2>🎉 CHÚC MỪNG BẠN ĐÃ TRÚNG!</h2>
-    <p id="winAmount" style="font-size:28px; color:#ffd700; font-weight:bold;"></p>
-    <p>Nhập thông tin để nhận quà qua M8/Viettelpay trong 5 phút!</p>
-    <input type="text" id="name" placeholder="Họ và tên đầy đủ">
-    <input type="text" id="phone" placeholder="Số điện thoại nhận tiền (09xx)">
-    <button onclick="submitInfo()" style="background:#4CAF50;">
-      <i class="fas fa-paper-plane"></i> GỬI & NHẬN TIỀN NGAY
-    </button>
-    <p id="final" style="font-weight:bold; margin-top:20px; line-height:1.8;"></p>
-  </div>
+    <script>
+        const tasks = document.querySelectorAll('.task');
+        const progressBar = document.getElementById('progress');
+        const doneCount = document.getElementById('doneCount');
+        const formSection = document.getElementById('formSection');
+        const congrats = document.getElementById('congrats');
 
-</div>
+        const wheelBox = document.getElementById('wheelBox');
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const spinButton = document.getElementById('spinButton');
+        const spinResult = document.getElementById('spinResult');
+        const ctx = wheelCanvas.getContext('2d');
 
-<!-- Âm thanh -->
-<audio id="bgm" loop preload="auto">
-  <source src="https://cdn.pixabay.com/download/audio/2022/11/15/audio_2e45a2d321.mp3?filename=jingle-bells-15516.mp3" type="audio/mp3">
-</audio>
-<audio id="spinSound" preload="auto">
-  <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" type="audio/mp3">
-</audio>
-<audio id="winSound" preload="auto">
-  <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mp3">
-</audio>
+        const claimArea = document.getElementById('claimArea');
+        const claimBtn = document.getElementById('claimBtn');
+        const claimInfo = document.getElementById('claimInfo');
 
-<script>
-// Tuyết rơi đẹp hơn
-function createSnow() {
-  const snow = document.getElementById('snow');
-  for(let i = 0; i < 200; i++) {
-    let flake = document.createElement('div');
-    flake.innerHTML = ['❅','❆','✻','✼','*'][Math.floor(Math.random()*5)];
-    flake.style.cssText = `
-      position: absolute;
-      top: -10px;
-      color: #fff;
-      font-size: ${Math.random()*20 + 10}px;
-      opacity: ${Math.random()*0.7 + 0.3};
-      left: ${Math.random()*100}vw;
-      animation: fall ${Math.random()*10 + 8}s linear infinite;
-      animation-delay: ${Math.random()*10}s;
-      pointer-events: none;
-      user-select: none;
-    `;
-    snow.appendChild(flake);
-  }
-}
-const style = document.createElement('style');
-style.innerHTML = `@keyframes fall { to { transform: translateY(110vh) translateX(${Math.random()*100-50}px) rotate(720deg); } }`;
-document.head.appendChild(style);
-createSnow();
+        let completed = 0;
 
-// Âm thanh
-const bgm = document.getElementById('bgm');
-const spinSound = document.getElementById('spinSound');
-const winSound = document.getElementById('winSound');
-bgm.volume = 0.3;
-bgm.play().catch(()=>{}); // autoplay policy
+        tasks.forEach(task => {
+            task.addEventListener('click', () => {
+                if (!task.classList.contains('done')) {
+                    task.classList.add('done');
+                    completed++;
+                    doneCount.textContent = completed;
+                    progressBar.style.width = (completed / 5 * 100) + '%';
 
-// Chuyển bước
-function next(n){
-  document.querySelectorAll('.box').forEach(b=>b.classList.add('hidden'));
-  document.getElementById('step'+n).classList.remove('hidden');
-  if(n===3) setTimeout(drawWheel, 100);
-}
+                    if (completed === 5) {
+                        setTimeout(() => {
+                            // show wheel instead of form immediately
+                            wheelBox.style.display = 'block';
+                            wheelBox.scrollIntoView({behavior:'smooth', block:'center'});
+                        }, 600);
+                    }
+                }
+            });
+        });
 
-// Câu hỏi
-function answer(a){
-  if(a==='b'){
-    next(3);
-  } else {
-    alert('Sai rồi bé ơi! Là TUẦN LỘC chứ 🎅');
-  }
-}
+        /* ====== Wheel logic with weighted probabilities ====== */
+        // prizes: text, value (0 means no prize), color, weight (percentage-like)
+        const prizes = [
+            { text: "Chúc may mắn", value: 0, color: "#e74c3c", weight: 70 },
+            { text: "1.000đ", value: 1000, color: "#2ecc71", weight: 30 },
+            { text: "5.000đ", value: 5000, color: "#f1c40f", weight: 1 },
+            { text: "10.000đ", value: 10000, color: "#9b59b6", weight: 1 }
+        ];
 
-// Vòng quay
-const prizes = [
-  {text:"Chúc may mắn lần sau", value:0, color:"#ff6b6b", chance:0.05},
-  {text:"5.000đ", value:5000, color:"#45b7d1", chance:0.15},
-  {text:"10.000đ", value:10000, color:"#4ecdc4", chance:0.20},
-  {text:"50.000đ", value:50000, color:"#f9ca24", chance:0.25},
-  {text:"100.000đ", value:100000, color:"#fd79a8", chance:0.15},
-  {text:"200.000đ", value:200000, color:"#a29bfe", chance:0.10},
-  {text:"500.000đ", value:500000, color:"#e056fd", chance:0.08},
-  {text:"1.000.000đ", value:1000000, color:"#ff3838", chance:0.02}
-];
-
-let canvas = document.getElementById('wheel');
-let ctx = canvas.getContext('2d');
-let isSpinning = false;
-
-function drawWheel(){
-  const num = prizes.length;
-  const arc = Math.PI * 2 / num;
-  prizes.forEach((p,i)=>{
-    const angle = i * arc;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(160,160,150, angle, angle + arc);
-    ctx.lineTo(160,160);
-    ctx.fill();
-
-    ctx.save();
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 17px Arial';
-    ctx.textAlign = 'center';
-    ctx.translate(160 + Math.cos(angle + arc/2)*110, 160 + Math.sin(angle + arc/2)*110);
-    ctx.rotate(angle + arc/2 + Math.PI/2);
-    ctx.fillText(p.text, 0, 5);
-    ctx.restore();
-  });
-}
-
-function rotateWheel(deg){
-  canvas.style.transform = `rotate(${deg}deg)`;
-}
-
-function spin(){
-  if(isSpinning) return;
-  isSpinning = true;
-  document.getElementById('spinBtn').disabled = true;
-  document.getElementById('result').innerHTML = '<span style="color:#ffd700;">Đang quay siêu tốc...</span>';
-  spinSound.play();
-
-  // 95% trúng từ 50k trở lên (đánh lừa cực mạnh)
-  const bigPrize = Math.random() < 0.95;
-  let winner;
-  if(bigPrize){
-    const bigs = prizes.filter(p=>p.value >= 50000);
-    winner = bigs[Math.floor(Math.random()*bigs.length)];
-  } else {
-    winner = prizes[0];
-  }
-
-  const spins = 10 + Math.random()*5;
-  const finalAngle = spins * 360 + prizes.indexOf(winner) * (360/prizes.length) + 20;
-
-  let current = 0;
-  const duration = 6000;
-  const start = performance.now();
-
-  function animate(time){
-    const elapsed = time - start;
-    const progress = Math.min(elapsed / duration, 1);
-    const easeOut = progress === 1 ? 1 : 1 - Math.pow(1 - progress, 4);
-    current = finalAngle * easeOut;
-    rotateWheel(current);
-
-    if(progress >= 1){
-      setTimeout(()=>{
-        document.getElementById('result').innerHTML = `<span style="color:${winner.color};font-size:28px;">🎉 CHÚC MỪNG!<br>BẠN TRÚNG <b>${winner.text}</b> 🎉</span>`;
-        document.getElementById('winAmount').innerText = winner.text;
-        winSound.play();
-        if(winner.value >= 100000){
-          confetti({particleCount:300, spread:100, origin:{y:0.55}});
-          setTimeout(()=>confetti({particleCount:200, spread:120, origin:{y:0.6}}), 500);
-        } else {
-          confetti({particleCount:150, spread:80});
+        function weightedIndex(list){
+            const total = list.reduce((s,i)=>s+(i.weight||1),0);
+            let r = Math.random()*total;
+            for(let i=0;i<list.length;i++){
+                r -= (list[i].weight||1);
+                if(r<=0) return i;
+            }
+            return list.length-1;
         }
-        setTimeout(()=>{ next(4); }, 3000);
-        isSpinning = false;
-      }, 800);
-    } else {
-      requestAnimationFrame(animate);
-    }
-  }
-  requestAnimationFrame(animate);
-}
 
-// Gửi thông tin + giả lập chuyển khoản
-function submitInfo(){
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  if(!name || !phone){
-    alert('Vui lòng nhập đầy đủ thông tin nhé!');
-    return;
-  }
-  if(!/^0[3|5|7|8|9][0-9]{8}$/.test(phone)){
-    alert('Số điện thoại không đúng định dạng!');
-    return;
-  }
+        function drawWheel(){
+            const cx = wheelCanvas.width/2, cy = wheelCanvas.height/2, r = Math.min(cx,cy)-8;
+            ctx.clearRect(0,0,wheelCanvas.width,wheelCanvas.height);
+            const arc = Math.PI*2 / prizes.length;
+            prizes.forEach((p,i)=>{
+                const start = i*arc, end = start+arc;
+                ctx.beginPath();
+                ctx.moveTo(cx,cy);
+                ctx.arc(cx,cy,r,start,end);
+                ctx.closePath();
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.save();
+                ctx.translate(cx + Math.cos(start+arc/2)*(r*0.6), cy + Math.sin(start+arc/2)*(r*0.6));
+                ctx.rotate(start + arc/2 + Math.PI/2);
+                ctx.fillStyle = "#111";
+                ctx.font = "bold 14px Arial";
+                ctx.textAlign = "center";
+                ctx.fillText(p.text, 0, 0);
+                ctx.restore();
+            });
+            // draw center
+            ctx.beginPath(); ctx.arc(cx,cy,40,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill();
+            ctx.fillStyle="#111"; ctx.font="bold 12px Arial"; ctx.textAlign="center"; ctx.fillText("QUAY",cx,cy+5);
+        }
+        drawWheel();
 
-  const final = document.getElementById('final');
-  final.innerHTML = '<span class="loading"></span> Đang xử lý yêu cầu...';
-  
-  setTimeout(()=>{
-    final.innerHTML = '<span style="color:#0f0;">✓ Đã gửi thành công!</span><br><br>'
-      + '<span class="loading"></span> Đang chuyển khoản qua Viettelpay/Momo...';
-  }, 2000);
+        let spinning = false;
+        function spinWheel(){
+            if(spinning) return;
+            spinning = true;
+            spinButton.disabled = true;
+            spinResult.textContent = '';
+            // hide any previous claim area
+            claimArea.style.display = 'none';
+            claimInfo.textContent = '';
 
-  setTimeout(()=>{
-    final.innerHTML = '🎉 <b>CHÚC MỪNG ' + name.toUpperCase() + '!</b><br>'
-      + 'Quà đã được chuyển thành công!<br>'
-      + 'Vui lòng kiểm tra tin nhắn/tài khoản trong 5-10 phút.<br><br>'
-      + '❤️ Cảm ơn bạn đã tham gia chương trình Giáng Sinh 2025!<br>'
-      + 'Chúc bạn một mùa Giáng Sinh thật vui vẻ và ấm áp!';
-    confetti({particleCount:300, spread:120, origin:{y:0.6}});
-  }, 5000);
-}
-</script>
+            // pick weighted index
+            const idx = weightedIndex(prizes);
+            const sliceDeg = 360 / prizes.length;
+            const targetCenter = (idx * sliceDeg) + sliceDeg/2;
+            const rounds = 6 + Math.floor(Math.random()*6);
+            const finalDeg = rounds*360 + (360 - targetCenter);
+            wheelCanvas.style.transition = 'transform 5.5s cubic-bezier(.17,.67,.3,1)';
+            wheelCanvas.style.transform = `rotate(${finalDeg}deg)`;
+            // on end
+            setTimeout(()=>{
+                const prize = prizes[idx];
+                if(prize.value === 0){
+                    spinResult.innerHTML = `<span style="color:${prize.color}">${prize.text}</span>. Thử lại nhé!`;
+                    // allow retry after small cooldown
+                    setTimeout(()=>{ spinButton.disabled=false; spinning=false; }, 2000);
+                } else {
+                    spinResult.innerHTML = `Bạn trúng: <span style="color:${prize.color};font-weight:800">${prize.text}</span> — bấm "Nhận quà" để điền thông tin.`;
+                    // generate claim code and show claim button
+                    const code = generateClaimCode();
+                    showClaimArea(prize, code);
+                    // preselect gift value (set select to matching option if exists)
+                    const giftSelect = document.getElementById('gift');
+                    // try match by number
+                    let match = Array.from(giftSelect.options).find(o => o.text.includes(String(prize.value)));
+                    if(match) giftSelect.value = match.text;
+                    // show form (only after user clicks receive)
+                    // formSection will be shown when user clicks Nhận quà (see claimBtn handler)
+                    spinning=false;
+                }
+            }, 5700);
+        }
+
+        // generate short claim code
+        function generateClaimCode(){
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let s = 'CL-';
+            for(let i=0;i<8;i++) s += chars.charAt(Math.floor(Math.random()*chars.length));
+            return s;
+        }
+        
+        // show claim area with code and copy button
+        function showClaimArea(prize, code){
+            claimArea.style.display = 'block';
+            claimInfo.innerHTML = `Mã nhận quà: <strong id="claimCodeText">${code}</strong> <button style="margin-left:8px;padding:4px 8px;border-radius:6px;border:none;background:#333;color:#fff;cursor:pointer" onclick="copyClaimCode()">Sao chép mã</button>`;
+            // store claim code into a hidden input (create if not exists)
+            let hc = document.getElementById('claimCode');
+            if(!hc){
+                hc = document.createElement('input');
+                hc.type='hidden'; hc.id='claimCode';
+                document.getElementById('formSection').appendChild(hc);
+            }
+            hc.value = code;
+            // attach click to open form and auto-scroll
+            claimBtn.onclick = function(){
+                formSection.style.display = 'block';
+                formSection.scrollIntoView({behavior:'smooth', block:'center'});
+                // store prize text in a hidden field for submit
+                let ph = document.getElementById('prizeText');
+                if(!ph){ ph = document.createElement('input'); ph.type='hidden'; ph.id='prizeText'; document.getElementById('formSection').appendChild(ph); }
+                ph.value = prize.text;
+            };
+        }
+        
+        function copyClaimCode(){
+            const el = document.getElementById('claimCodeText');
+            if(!el) return;
+            navigator.clipboard?.writeText(el.textContent).then(()=> alert('Đã sao chép mã nhận quà.'));
+        }
+
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const gift = document.getElementById('gift').value;
+
+            if (!name || !phone || !gift) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            // Ở đây bạn có thể gửi dữ liệu về server, Telegram, Google Sheet...
+            // Ví dụ gửi về Telegram Bot (thay YOUR_TOKEN và CHAT_ID)
+            const claimCode = document.getElementById('claimCode') ? document.getElementById('claimCode').value : '';
+            const prizeText = document.getElementById('prizeText') ? document.getElementById('prizeText').value : gift;
+            const text = `NEW LEAD:\nHọ tên: ${name}\nSĐT/Zalo: ${phone}\nĐịa chỉ: ${address}\nQuà chọn: ${prizeText}\nMã nhận quà: ${claimCode}`;
+            fetch(`https://api.telegram.org/bot7123456789:AAFexample/sendMessage?chat_id=-100123456789&text=${encodeURIComponent(text)}`);
+
+            // Hoặc lưu vào Google Sheet qua webhook (Integromat/Make, Zapier...)
+
+            formSection.style.display = 'none';
+            congrats.style.display = 'block';
+        }
+
+    </script>
 </body>
 </html>
